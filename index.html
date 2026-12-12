@@ -1637,6 +1637,28 @@ html.mob .sheet{width:min(440px,100%);max-height:calc(100dvh - 40px - env(safe-a
 html.mob .sheet::before{display:none}
 @keyframes mPop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){html.mob .sheet{animation:none}}
+/* v8.10: 휴대폰 아래 탭 화면(팩·보유 카드·바인더·도매상)도 가운데 팝업, 오른쪽 위 닫기 버튼 */
+html.mob #app[data-m] #sell{display:flex}
+html.mpop body{overflow:hidden}
+#mDim,#mClose{display:none}
+html.mob.mpop #mDim{display:block;position:fixed;inset:0;z-index:14;background:rgba(20,12,8,.72);animation:mFade .2s ease-out}
+html.mob #table,html.mob #minv,html.mob .book,html.mob .drawer{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));bottom:calc(80px + env(safe-area-inset-bottom));width:auto;margin:0;z-index:16;border-radius:20px;overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+html.mob #table,html.mob #minv{padding:12px;padding-top:58px;align-content:start;animation:mPop .2s ease-out}
+html.mob #table{background-color:#3a2a1e}
+html.mob #table>.pban{grid-column:1/-1;margin:0}
+html.mob .book:not([hidden]){animation:mPop .2s ease-out}
+html.mob .book .bkHead{padding-right:52px}
+html.mob .book .bx{position:absolute;top:8px;right:8px;z-index:3}
+html.mob .drawer{transform:scale(.94);opacity:0;transition:transform .2s,opacity .2s,visibility 0s linear .2s}
+html.mob .drw .drawer{transform:none;opacity:1;transition:transform .2s,opacity .2s}
+html.mob.mpop #mClose{display:grid;place-items:center;position:fixed;top:calc(18px + env(safe-area-inset-top));right:18px;z-index:17;width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;background:#4a3426;color:#f6ead6;font-size:20px;line-height:1;border:0}
+.sheet{position:relative}
+.sheet>.pX{position:relative;float:right;margin:-4px -4px 6px 8px;z-index:3;width:44px;height:44px;min-height:44px;padding:0;border-radius:12px;background:#4a3426;color:#f6ead6;font-size:20px;line-height:1;border:0}
+#ov[data-lock] .pX{display:none}
+html[data-mp=book] #mClose,html[data-mp=store] #mClose{display:none!important}
+html.mob .dHead button{margin-left:auto}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html.mob #table,html.mob #minv,html.mob .book:not([hidden]),html.mob.mpop #mDim{animation:none}html.mob .drawer{transition:none}}
 </style>
 <style id="webappCss">
 /* 웹앱: 노치·홈 바 여백 */
@@ -1652,6 +1674,24 @@ html.mob .mtab{padding-left:calc(4px + env(safe-area-inset-left));padding-right:
  const no=e=>e.preventDefault();
  ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,no,{passive:false}));
  document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+})();
+</script>
+<script id="popJs">
+/* v8.10: 휴대폰 탭 화면 팝업·닫기 버튼, 모든 창에 오른쪽 위 닫기 버튼 */
+(function(){
+ const R=document.documentElement;
+ const dim=document.createElement('div');dim.id='mDim';dim.setAttribute('aria-hidden','true');document.body.appendChild(dim);
+ const xb=document.createElement('button');xb.id='mClose';xb.type='button';xb.setAttribute('aria-label','닫기');xb.textContent='✕';document.body.appendChild(xb);
+ const shut=()=>{if(typeof bk!=='undefined'&&(bk||drw)){pnClose()}else{mGo('sell')}};
+ xb.addEventListener('click',shut);dim.addEventListener('click',shut);
+ const _mr=mRender;
+ mRender=function(){_mr();const mob=!isPC(),pb=document.getElementById('pban'),tb=document.getElementById('table'),hud=document.getElementById('hud');
+  R.classList.toggle('mpop',mob&&mtab!=='sell');
+  if(mob)R.dataset.mp=mtab;else delete R.dataset.mp;
+  if(pb&&tb&&hud){if(mob&&mtab==='pack'){if(pb.parentNode!==tb)tb.prepend(pb)}else if(pb.parentNode!==hud){hud.insertBefore(pb,hud.querySelector('.hudR'))}}};
+ const _sh=sheet;
+ sheet=function(h,c){_sh(h,c);const s=document.getElementById('sheet');if(s&&!s.querySelector(':scope>.pX')){const b=document.createElement('button');b.type='button';b.className='pX';b.setAttribute('aria-label','닫기');b.textContent='✕';b.addEventListener('click',()=>{if(!document.getElementById('ov').dataset.lock){close();render();showQ()}});s.prepend(b)}};
+ try{render()}catch(e){}
 })();
 </script>
 <script id="webappJs">
