@@ -1658,6 +1658,11 @@ html.mob.mpop #mClose{display:grid;place-items:center;position:fixed;top:calc(18
 html[data-mp=book] #mClose,html[data-mp=store] #mClose{display:none!important}
 html.mob .dHead button{margin-left:auto}
 @keyframes mFade{from{opacity:0}to{opacity:1}}
+/* v8.11: 휴대폰 바인더는 팝업이 아니라 한 페이지로 (다른 탭은 팝업 그대로) */
+html.mob .book{left:0;right:0;top:0;bottom:calc(68px + env(safe-area-inset-bottom));border-radius:0;box-shadow:none;padding:calc(8px + env(safe-area-inset-top)) 8px 8px}
+html.mob .book:not([hidden]){animation:none}
+html.mob .book .bx{top:calc(8px + env(safe-area-inset-top))}
+html[data-mp=book] #mDim{display:none!important}
 @media (prefers-reduced-motion:reduce){html.mob #table,html.mob #minv,html.mob .book:not([hidden]),html.mob.mpop #mDim{animation:none}html.mob .drawer{transition:none}}
 </style>
 <style id="webappCss">
