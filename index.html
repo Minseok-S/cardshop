@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -32,6 +32,12 @@ button.pri{background:var(--red);color:#fff}button.gold{background:var(--gold);c
 button:disabled{opacity:.45;cursor:not-allowed}
 #app{max-width:520px;margin:0 auto;padding-bottom:40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style id="noZoomCss">
+/* v8.9: 휴대폰에서 확대·축소, 당겨서 새로고침, 화면 밀림 막기 */
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.mob body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.mob img{-webkit-user-drag:none}
 </style>
 <style id="webappCss">
 /* 웹앱: 노치·홈 바 여백 */
@@ -1633,6 +1639,14 @@ fxInit();
 render();
 if(S.day===1&&!S.cards.length&&!S.shelf.some(Boolean)&&!legacy)$('#helpBtn').click();else showQ();
 }
+</script>
+<script id="noZoomJs">
+/* v8.9: 두 손가락 확대·축소 막기 (두 번 탭 확대는 CSS touch-action으로 막음) */
+(function(){
+ const no=e=>e.preventDefault();
+ ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,no,{passive:false}));
+ document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+})();
 </script>
 <script id="webappJs">
 /* 웹앱: 아이폰 사파리에서 홈 화면 추가 안내 (한 번 닫으면 안 뜸) */
