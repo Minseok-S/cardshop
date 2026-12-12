@@ -33,20 +33,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #app{max-width:520px;margin:0 auto;padding-bottom:40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style id="noZoomCss">
-/* v8.9: 휴대폰에서 확대·축소, 당겨서 새로고침, 화면 밀림 막기 */
-html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html.mob body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html.mob img{-webkit-user-drag:none}
-</style>
-<style id="webappCss">
-/* 웹앱: 노치·홈 바 여백 */
-html.mob body{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-html.mob .tabs{top:env(safe-area-inset-top)}
-html.mob .mtab{padding-left:calc(4px + env(safe-area-inset-left));padding-right:calc(4px + env(safe-area-inset-right))}
-#a2hs{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#241a14;color:#f6ead8;border:2px solid #4a3426;border-radius:16px;padding:12px 14px;font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;gap:10px;align-items:flex-start}
-#a2hs b{color:#ffd27a}#a2hs button{flex:none;margin-left:auto;background:#4a3426;color:#f6ead8;border:0;border-radius:10px;padding:6px 10px;font:inherit}
-</style>
 </head>
 <body>
 <div id="app">
@@ -1640,6 +1626,26 @@ render();
 if(S.day===1&&!S.cards.length&&!S.shelf.some(Boolean)&&!legacy)$('#helpBtn').click();else showQ();
 }
 </script>
+<style id="noZoomCss">
+/* v8.9: 휴대폰에서 확대·축소, 당겨서 새로고침, 화면 밀림 막기 */
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.mob body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.mob img{-webkit-user-drag:none}
+/* v8.9: 휴대폰 창을 아래서 올라오는 시트 대신 가운데 팝업으로 */
+html.mob .ov{place-items:center;padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
+html.mob .sheet{width:min(440px,100%);max-height:calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:20px;padding:14px;animation:mPop .2s ease-out;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+html.mob .sheet::before{display:none}
+@keyframes mPop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){html.mob .sheet{animation:none}}
+</style>
+<style id="webappCss">
+/* 웹앱: 노치·홈 바 여백 */
+html.mob body{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+html.mob .tabs{top:env(safe-area-inset-top)}
+html.mob .mtab{padding-left:calc(4px + env(safe-area-inset-left));padding-right:calc(4px + env(safe-area-inset-right))}
+#a2hs{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;background:#241a14;color:#f6ead8;border:2px solid #4a3426;border-radius:16px;padding:12px 14px;font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;gap:10px;align-items:flex-start}
+#a2hs b{color:#ffd27a}#a2hs button{flex:none;margin-left:auto;background:#4a3426;color:#f6ead8;border:0;border-radius:10px;padding:6px 10px;font:inherit}
+</style>
 <script id="noZoomJs">
 /* v8.9: 두 손가락 확대·축소 막기 (두 번 탭 확대는 CSS touch-action으로 막음) */
 (function(){
